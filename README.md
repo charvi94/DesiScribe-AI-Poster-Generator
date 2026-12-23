@@ -1,58 +1,113 @@
-# Desi-Scribe
+# Desi Scribe — AI-Powered Advertisement & Poster Generation Platform
 
-AI-powered advertisement and poster generation platform built with Flask, Hugging Face AI models, and a modern frontend.
+Desi Scribe is an end-to-end AI-powered marketing automation platform that transforms product images and business requirements into customized advertisements and marketing posters.
 
-## Features
+The application integrates vision-language models, large language models (LLMs), generative image models, and REST APIs into a unified workflow, enabling businesses to automate creative content generation.
 
-* Product image analysis using BLIP Image Captioning
-* Automatic business name suggestions
-* AI-generated advertising slogans
-* AI-generated marketing posters
-* Multiple advertisement styles:
+## Business Problem
 
-  * Catchy
-  * Professional
-  * Luxury
-  * Humorous
-* Logo upload and placement
-* Social media ready formats:
+Creating professional marketing content requires significant time, design expertise, and resources, particularly for small businesses.
 
-  * Square (1:1)
-  * Story (9:16)
-* Multilingual slogan generation
-* Custom product image support
+Desi Scribe simplifies this process by automating product image analysis, business branding, slogan generation, and poster creation through AI-powered workflows.
+
+## Live Demo
+
+- Application: https://postergeneration.netlify.app/
+- GitHub: https://github.com/charvi94/desiscribe
+
+---
+
+## Key Features
+
+- AI-powered product image analysis using BLIP
+- Automated product description generation
+- Intelligent business name suggestions
+- LLM-powered advertising slogan generation
+- Context-aware marketing content generation
+- AI-generated marketing posters using FLUX
+- Multilingual slogan generation
+- Custom business logo integration
+- Multiple advertisement styles:
+  - Catchy
+  - Professional
+  - Luxury
+  - Humorous
+- Social media-ready poster formats:
+  - Square (1:1)
+  - Story (9:16)
+- Interactive frontend with backend API integration
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User Inputs and Product Image] --> B[Flask REST API]
+    B --> C[BLIP Image Captioning]
+    C --> D[Product Context Extraction]
+    D --> E[Qwen LLM]
+    E --> F[Business Name and Slogan Generation]
+    F --> G[Context-Aware Prompt Construction]
+    G --> H[FLUX Image Generation]
+    H --> I[Pillow Image Processing and Branding]
+    I --> J[Customized Marketing Poster]
+    J --> K[Frontend Display and Download]
+```
+
+---
+
+## AI Workflow
+
+### 1. Product Image Understanding
+
+BLIP analyzes the uploaded product image and generates a descriptive caption to extract relevant visual context.
+
+### 2. LLM Integration
+
+Qwen processes product descriptions and business requirements to generate relevant business names and advertising slogans.
+
+### 3. Prompt Construction
+
+The generated product context, branding preferences, advertisement style, and user requirements are combined into structured prompts for image generation.
+
+### 4. Generative AI
+
+FLUX generates marketing visuals based on the constructed prompts.
+
+### 5. Post-Processing
+
+Pillow supports image processing and branding operations, including optional business logo placement.
+
+### 6. Final Output
+
+The generated marketing poster is returned to the frontend through REST APIs.
 
 ---
 
 ## Tech Stack
 
-### Backend
-
-* Flask
-* Flask-CORS
-* Hugging Face Inference API
-* Transformers
-* PyTorch
-* Pillow
-
-### AI Models
-
-* Qwen 2.5 72B Instruct (Text Generation)
-* FLUX.1 Schnell (Image Generation)
-* BLIP Image Captioning
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
+| Component | Technologies |
+|---|---|
+| Programming | Python, JavaScript |
+| Backend | Flask, Flask-CORS, REST APIs |
+| AI Integration | Hugging Face Inference API |
+| Vision Model | BLIP Image Captioning |
+| Large Language Model | Qwen 2.5 72B Instruct |
+| Image Generation | FLUX.1 Schnell |
+| ML Libraries | Transformers, PyTorch |
+| Image Processing | Pillow |
+| Frontend | HTML, CSS, JavaScript |
+| Authentication Infrastructure | Firebase |
+| Deployment | Render, Netlify |
+| Version Control | Git, GitHub |
 
 ---
 
 ## Project Structure
 
 ```text
-desi-scribe/
+desiscribe/
 │
 ├── frontend/
 │   ├── assets/
@@ -72,26 +127,86 @@ desi-scribe/
 
 ---
 
-## Installation
+## REST API Endpoints
 
-### Clone Repository
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend health check |
+| POST | `/analyze-image` | Product image analysis and business suggestions |
+| POST | `/generate-slogan` | AI-powered slogan generation |
+| POST | `/generate-poster` | Customized marketing poster generation |
 
-```bash
-git clone https://github.com/your-username/desi-scribe.git
-cd desi-scribe
+### Backend Health Check
+
+```http
+GET /
 ```
 
-### Create Virtual Environment
+Example response:
+
+```json
+{
+  "status": "active",
+  "message": "Desi-Scribe Backend is Live!"
+}
+```
+
+### Analyze Product Image
+
+```http
+POST /analyze-image
+```
+
+Processes an uploaded product image and returns:
+
+- Product description
+- Suggested business name
+- Advertisement tone
+
+### Generate Slogan
+
+```http
+POST /generate-slogan
+```
+
+Generates advertising slogans based on the product context and user preferences.
+
+### Generate Poster
+
+```http
+POST /generate-poster
+```
+
+Generates a customized marketing poster incorporating:
+
+- Product context
+- Business branding
+- Advertising slogan
+- Selected marketing style
+- Optional business logo
+
+---
+
+## Installation and Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/charvi94/desiscribe.git
+cd desiscribe
+```
+
+### 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate Environment
+### 3. Activate Environment
 
 Windows:
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
@@ -101,7 +216,7 @@ Mac/Linux:
 source venv/bin/activate
 ```
 
-### Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -111,14 +226,18 @@ pip install -r requirements.txt
 
 ## Environment Variables
 
-Create a `.env` file:
+Configure the following environment variables:
 
 ```env
 HF_TOKEN=your_huggingface_token
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Never commit your `.env` file to GitHub.
+Use a local `.env` file if your environment supports
+loading it, or configure the variables directly.
+
+Never commit API keys, access tokens, or `.env` files
+to version control.
 
 ---
 
@@ -128,129 +247,122 @@ Never commit your `.env` file to GitHub.
 python app.py
 ```
 
-Backend runs on:
+Backend URL:
 
 ```text
 http://localhost:5001
 ```
 
----
-
-## API Endpoints
-
-### Health Check
-
-```http
-GET /
-```
-
-Response:
-
-```json
-{
-  "status": "active",
-  "message": "Desi-Scribe Backend is Live!"
-}
-```
+Open or serve the frontend from the `frontend/`
+directory and ensure that its API configuration
+points to the running Flask backend.
 
 ---
 
-### Analyze Product Image
+## Deployment
 
-```http
-POST /analyze-image
-```
+### Backend — Render
 
-Uploads an image and returns:
-
-* Product description
-* Suggested business name
-* Advertisement tone
-
----
-
-### Generate Slogan
-
-```http
-POST /generate-slogan
-```
-
-Returns an AI-generated advertising slogan.
-
----
-
-### Generate Poster
-
-```http
-POST /generate-poster
-```
-
-Returns a complete marketing poster with:
-
-* Product image
-* Business branding
-* Slogan
-* Optional logo placement
-
----
-
-## Deployment on Render
-
-### Build Command
+Build command:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Start Command
+Start command:
 
 ```bash
 gunicorn app:app
 ```
 
-### Environment Variables
+Configure API credentials securely through the Render
+environment variable settings.
 
-Add in Render Dashboard:
+### Frontend — Netlify
 
-```env
-HF_TOKEN=your_huggingface_token
-GEMINI_API_KEY=your_gemini_api_key
-```
-
----
-
-## Screenshots
-
-Add screenshots of your application here.
-
-Example:
-
-```markdown
-![Home Page](screenshots/home.png)
-![Poster Generator](screenshots/poster.png)
-```
+Deploy the frontend directory and configure the
+application to communicate with the deployed Flask
+REST API.
 
 ---
 
-## Future Improvements
+## Business Applications
 
-* User authentication
-* Campaign management dashboard
-* Additional poster templates
-* Social media scheduling
-* Advanced branding options
-* More AI model integrations
+Desi Scribe can support:
+
+- Marketing content automation
+- Small business branding
+- E-commerce product advertisements
+- Social media campaign creation
+- Multilingual promotional content
+- Automated creative workflows
+
+The platform demonstrates how multiple AI models
+can be integrated into a practical application
+addressing real business requirements.
 
 ---
 
-## License
+## Validation and Reliability
 
-This project is developed for educational and demonstration purposes.
+Recommended validation checks include:
+
+- Supported image formats and file sizes
+- Missing or invalid user inputs
+- AI-generated response quality
+- API failures and inference timeouts
+- Prompt relevance and generated image consistency
+- Logo placement and output dimensions
+
+AI-generated advertisements should be reviewed
+before publication to ensure factual accuracy,
+appropriate branding, and relevance.
+
+---
+
+## Challenges and Technical Decisions
+
+- Integrating multiple AI models into a unified
+  application workflow.
+- Maintaining context between image analysis,
+  text generation, and image generation.
+- Managing external API communication and model
+  inference dependencies.
+- Translating business requirements into
+  structured AI prompts.
+- Connecting backend processing with an interactive
+  frontend.
+
+---
+
+## Limitations and Future Improvements
+
+- Human-in-the-loop approval for generated
+  marketing content.
+- Agentic AI orchestration for autonomous campaign
+  generation.
+- RAG-based retrieval of business branding
+  guidelines and product context.
+- Advanced guardrails and structured AI outputs.
+- Automated testing and AI output evaluation.
+- Improved authentication and access control.
+- Campaign management and analytics dashboard.
+- API retry mechanisms and inference optimization.
 
 ---
 
 ## Author
 
-Suyash
+**Charvi Anand**
 
-Built with Flask, Hugging Face AI, BLIP, FLUX and Qwen.
+B.Tech — Electronics and Communication Engineering  
+Jaypee Institute of Information Technology, Noida
+
+- GitHub: https://github.com/charvi94
+- LinkedIn: https://www.linkedin.com/in/charvi-anand-03b04a282/
+
+---
+
+Developed for educational and demonstration purposes
+using AI integration, generative AI, backend engineering,
+and workflow automation.
