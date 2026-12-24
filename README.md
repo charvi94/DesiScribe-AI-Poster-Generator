@@ -17,6 +17,18 @@ Desi Scribe simplifies this process by automating product image analysis, busine
 
 ---
 
+## Sample Generated Advertisement
+
+<p align="center">
+  <img src="sharma-sarees.webp" alt="AI-generated marketing poster" width="350"/>
+</p>
+
+<p align="center">
+  <em>Sample advertisement generated using Desi Scribe.</em>
+</p>
+
+---
+
 ## Key Features
 
 - AI-powered product image analysis using BLIP
